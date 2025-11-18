@@ -162,12 +162,12 @@
 
     <h3>2.2. Jeoit nedir?</h3>
 
-    <p><strong>Jeoit</strong>, yerçekimi alanındaki dalgalanmaları da hesaba katan eşpotansiyel yüzeydir.</p>
+      <p><strong>Jeoit</strong>, yerçekimi alanındaki dalgalanmaları da hesaba katan <strong>gravite tabanlı eşpotansiyel yüzeydir</strong></p>
     <ul class="list-marked">
       <li><strong>Düşünce:</strong> Dünya’yı suyla kapladığımızda, rüzgâr ve akıntı yokken suyun aldığı şekil.</li>
       <li><strong>Özellik:</strong> Elipsoid kadar düzgün değil; “patates” gibi inişli çıkışlı.</li>
-      <li><strong>Hesaplanma:</strong> Gravite ölçüleri + modeller ile belirlenir.</li>
-      <li><strong>Referans rolü:</strong> <strong>Ortometrik yükseklik</strong> (deniz seviyesinden yükseklik) jeoitten ölçülür.</li>
+       <li><strong>Hesaplanma:</strong> Gravite ölçüleri + modeller ile belirlenir; Türkiye’de <em>TG-03</em>, <em>TG-99A</em>, <em>HGT</em>, <em>HGM Geoid-2020</em> gibi jeoit modelleri kullanılır.</li>
+      <li><strong>Referans rolü:</strong> <strong>Ortometrik yükseklik</strong> jeoitten ölçülür; h = H + N formülündeki <strong>N</strong> değeri kullanılan jeoit modeline ve ülkeye göre değişir.</li>
     </ul>
 
     <h3>2.3. Yükseklik türleri ve h = H + N</h3>
@@ -265,7 +265,7 @@
   <div class="card-body">
     <h2>3. Datum nedir?</h2>
 
-    <p class="lead"><strong>Datum</strong>, elipsoidi Dünya’ya <em>nerede</em> ve <em>ne zaman</em> sabitlediğimizi söyler; yani koordinat sisteminin referans çerçevesidir.</p>
+   <p class="lead"><strong>Datum</strong>, elipsoidi Dünya’ya <em>nerede</em> ve <em>ne zaman</em> sabitlediğimizi söyler; yani koordinat sisteminin referans çerçevesidir. Ekseni, ölçeği, elipsoidi ve epoch tanımını birlikte içerir.</p>
 
     <h3>3.1. Datumun bileşenleri</h3>
 
@@ -283,7 +283,8 @@
         <ul class="list-marked">
           <li><strong>Açılım:</strong> World Geodetic System 1984.</li>
           <li><strong>Özellik:</strong> Elipsoidi Dünya’nın kütle merkezine oturtulmuş küresel datum.</li>
-          <li><strong>Kullanım:</strong> GPS, Google Maps ve çoğu mobil harita.</li>
+           <li><strong>Güncellemeler:</strong> Zaman içinde G1150, G1674, G1762 gibi sürümlerle ITRF’ye yaklaştırıldı; bugünkü WGS84 neredeyse ITRF ile örtüşür.</li>
+          <li><strong>Kullanım:</strong> GPS, Google Maps ve çoğu mobil harita (WGS84 = GPS değildir; aradaki sürüm ve epoch farkları hesaba katılır).</li>
         </ul>
       </div>
       <div class="info-card">
@@ -306,6 +307,7 @@
         <h4>TUREF</h4>
         <ul class="list-marked">
           <li><strong>Tanım:</strong> Türkiye Ulusal Referans Çerçevesi; ITRF/ETRS uyumlu.</li>
+           <li><strong>Epoch’lar:</strong> Kurumsal olarak üç sürüm vardır: <strong>TUREF-2005.0</strong>, <strong>TUREF-2011.0</strong>, <strong>TUREF-2017.0</strong>; veri alışverişinde epoch belirtilmelidir.</li>
           <li><strong>Uyarlama:</strong> Türkiye’nin tektonik hareketlerine göre optimize edildi.</li>
           <li><strong>Not:</strong> ED50 → TUREF dönüşümleri resmî parametrelerle yapılmalı.</li>
         </ul>
@@ -320,7 +322,7 @@
         <li><strong>ED50:</strong> φ = 40° 00′ 00″ N, λ = 32° 00′ 00″ E</li>
         <li><strong>WGS84:</strong> φ = 39° 59′ 52″ N, λ = 32° 00′ 08″ E</li>
       </ul>
-      <p><strong>Yorum:</strong> Sayısal fark küçük görünür fakat 50–100 m yatay kayma yaratabilir.</p>
+            <p><strong>Yorum:</strong> Sayısal fark küçük görünür fakat <strong>100+ m</strong> yatay kayma yaratabilir; Türkiye'de bazı bölgelerde 180 m’ye kadar çıkar.</p>
     </div>
     <ul class="list-marked">
       <li>Projeksiyon bilmek tek başına yetmez; <strong>datum etiketini</strong> de kontrol et.</li>
@@ -491,6 +493,7 @@
       <li><strong>Dünya 60 zona ayrılır:</strong> Her zon 6° boylam genişliğindedir.</li>
       <li><strong>Numaralandırma 1’den 60’a gider:</strong> 180°W’den başlanır ve doğuya doğru artar.</li>
       <li><strong>Boylam (λ) derece cinsindedir:</strong> Batı negatif, Doğu pozitif kabul edilir.</li>
+   <li><strong>Kuzey/güney bantları:</strong> Her zon <strong>N</strong> (kuzey) veya <strong>S</strong> (güney) bandıyla yazılır. Türkiye daima <strong>N bandındadır</strong>.</li>
     </ul>
 
     <div class="formula-block">
@@ -508,11 +511,12 @@
     <div class="callout">
       <strong>Türkiye özeti</strong>
       <ul>
-        <li>26°E – 32°E → Zone 35</li>
-        <li>32°E – 38°E → Zone 36</li>
-        <li>38°E – 44°E → Zone 37</li>
+        <li>26°E – 32°E → Zone 35N</li>
+        <li>32°E – 38°E → Zone 36N</li>
+        <li>38°E – 44°E → Zone 37N</li>
+        <li>44°E – 50°E → Zone 38N (Doğu Anadolu’nun uç kısmı için)</li>
       </ul>
-      <p>Yani Türkiye üç UTM zonuna yayılıyor: <strong>35 • 36 • 37</strong>.</p>
+     <p>Örnek bandlı yazım: <strong>35N • 36N • 37N • 38N</strong>; Türkiye pratikte kuzey bandındadır.</p>
     </div>
 
     <div class="utm-demo">
